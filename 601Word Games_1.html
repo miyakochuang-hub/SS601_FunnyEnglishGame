@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全螢幕單字競賽神器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft JhengHei",Arial,sans-serif;background:linear-gradient(135deg,#fff7df,#e8fff9);color:#263238;overflow:hidden}button,input,select,textarea{font-family:inherit}.screen{display:none;width:100vw;height:100vh;padding:12px;overflow:auto}.active{display:block}.card{background:rgba(255,255,255,.94);border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:14px}h1{font-size:clamp(28px,4.6vw,56px);margin:6px 0;text-align:center}h2{margin:7px 0}button{border:0;border-radius:16px;padding:11px 16px;margin:4px;font-size:clamp(15px,2vw,23px);font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.15);touch-action:manipulation}button:active{transform:scale(.96)}.primary{background:#ff9f1c;color:white}.gray{background:#eceff1}.danger{background:#ef5350;color:white}.green{background:#43a047;color:white}.blue{background:#26a69a;color:white}.purple{background:#7e57c2;color:white}.setupGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;max-width:1250px;margin:auto}textarea{width:100%;height:230px;border:2px solid #b0bec5;border-radius:16px;font-size:18px;padding:12px;line-height:1.5}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:5px 0}input,select{border:2px solid #b0bec5;border-radius:14px;padding:9px;font-size:19px;background:white}.numInput{width:92px}.small{font-size:15px;color:#607d8b;line-height:1.5}.teamInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}.teamInputs input{width:100%}.fullGame{height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:7px}.topbar{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center}.scoreboard{display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:3px}.teamBox{min-width:112px;background:#fff;border-radius:18px;padding:7px 10px;text-align:center;box-shadow:0 5px 14px rgba(0,0,0,.12);border:4px solid transparent}.teamBox.current{border-color:#ffd54f;background:#fff8d6}.teamName{font-weight:900;font-size:clamp(15px,1.8vw,22px)}.score{font-size:clamp(22px,3vw,38px);font-weight:900}.info{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap}.info span{background:#fff;border-radius:16px;padding:9px 12px;font-size:clamp(15px,2vw,24px);font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.12)}.questionBox{display:grid;place-items:center;text-align:center;background:#fff;border-radius:26px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:8px}.qLabel{font-size:clamp(17px,2.3vw,28px);color:#607d8b;font-weight:900}.qWord{font-size:clamp(40px,7vw,88px);font-weight:900;margin:4px 0;word-break:break-word}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;height:100%}.choice{min-height:82px;background:#fff;border:4px solid #cfd8dc;color:#263238;font-size:clamp(21px,3.5vw,40px);line-height:1.25}.choice.correct,.letter.correct{background:#8ee28e;border-color:#2e7d32}.choice.wrong,.letter.wrong{background:#ff9a9a;border-color:#c62828}.bottomBtns{text-align:center}.matchArea{display:grid;grid-template-columns:1fr 1fr;gap:9px;height:100%}.list{background:#fff;border-radius:22px;padding:8px;overflow:auto;box-shadow:0 8px 22px rgba(0,0,0,.14)}.list h2{text-align:center;font-size:clamp(18px,2vw,28px)}.matchItem{display:block;width:100%;min-height:50px;background:#fff;border:3px solid #90a4ae;color:#263238;font-size:clamp(18px,2.6vw,32px);margin:5px 0}.matchItem.selected{background:#ffe082;border-color:#ff9800}.matchItem.done{visibility:hidden}.spellWrap{display:grid;grid-template-rows:auto auto 1fr;gap:8px;height:100%}.meaningBox{background:#fff;border-radius:26px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:12px;text-align:center}.meaning{font-size:clamp(30px,5vw,64px);font-weight:900}.answerZone,.letterBank{min-height:92px;background:#fff;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.13);padding:10px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.slot{min-width:52px;height:62px;border:3px dashed #90a4ae;border-radius:14px;display:grid;place-items:center;font-size:32px;font-weight:900;background:#fafafa}.letter{min-width:52px;height:58px;border:3px solid #78909c;border-radius:14px;background:#fff;font-size:30px;font-weight:900;color:#263238}.letter.used{visibility:hidden}.chainWrap{display:grid;grid-template-rows:auto auto 1fr;gap:8px;height:100%}
+.chainRule,.chainBoard,.chainInput{background:#fff;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.13);padding:12px;text-align:center}
+.bigLetter{font-size:clamp(54px,8vw,110px);font-weight:900;color:#ff9f1c}
+.chainWord{font-size:clamp(34px,6vw,76px);font-weight:900}
+.chainChoices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;height:100%}
+.chainChoice{min-height:76px;background:#fff;border:4px solid #cfd8dc;color:#263238;font-size:clamp(22px,3.2vw,38px)}
+.chainHistory{font-size:clamp(16px,2vw,24px);line-height:1.7;text-align:left;max-height:160px;overflow:auto}
+.grammarQuestion{background:#fff;border-radius:26px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:18px;display:grid;align-items:center;text-align:left}.grammarText{font-size:clamp(28px,4.8vw,62px);font-weight:900;line-height:1.35;text-align:center}.grammarChoices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;height:100%}.grammarChoice{min-height:82px;background:#fff;border:4px solid #cfd8dc;color:#263238;font-size:clamp(20px,3vw,36px);line-height:1.25;text-align:left}.explainBox{background:#fffbe6;border:3px solid #ffd54f;border-radius:20px;padding:12px;margin-top:8px;font-size:clamp(18px,2.2vw,28px);font-weight:700;display:none}.crossWrap{display:grid;grid-template-columns:1.25fr .75fr;gap:10px;height:100%}.crossBoard{background:#fff;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:10px;display:flex;justify-content:center;align-items:center;overflow:auto}.crossGrid{display:grid;gap:2px}.cell{width:clamp(32px,4vw,52px);height:clamp(32px,4vw,52px);border:2px solid #90a4ae;background:#f7f9fa;position:relative;text-align:center;font-size:clamp(18px,2.8vw,30px);font-weight:900;text-transform:uppercase}.cell.block{background:transparent;border:0}.cell.active{background:#ffe082;border-color:#ff9800}.cell.correct{background:#8ee28e}.cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;font-size:inherit;font-weight:900;text-transform:uppercase;outline:none}.num{position:absolute;top:1px;left:2px;font-size:10px;color:#455a64;font-weight:900}.cluePanel{background:#fff;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:12px;overflow:auto}.clueItem{padding:8px;margin:5px 0;border-radius:12px;background:#f3f7f9;font-size:clamp(15px,1.7vw,22px);line-height:1.35}.clueItem.done{background:#d7ffd9;text-decoration:line-through}.keypad{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;background:#fff;border-radius:18px;padding:8px;box-shadow:0 6px 16px rgba(0,0,0,.12)}.keypad button{min-width:42px;padding:8px 10px;font-size:20px}.matchRecordBox{margin-top:14px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:clamp(16px,2vw,24px)}.matchRecordBox table{width:100%;border-collapse:collapse}.matchRecordBox th,.matchRecordBox td{border:1px solid #cfd8dc;padding:6px}.matchRecordBox th{background:#fff3cd}.result{display:grid;place-items:center;text-align:center;height:100%}
+.setupSection{background:#fff;border:2px solid #e0e0e0;border-radius:18px;padding:12px;margin:10px 0}
+.setupSection h3{margin:4px 0 8px;font-size:clamp(18px,2.2vw,28px)}
+.modeHint{background:#e3f2fd;border-left:6px solid #42a5f5;border-radius:12px;padding:8px;font-size:15px;line-height:1.5}
+.participantBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
+.participantBox input{width:100%}
+.resultListBox{margin-top:14px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:clamp(16px,2vw,24px)}
+.resultListBox table{width:100%;border-collapse:collapse}.resultListBox th,.resultListBox td{border:1px solid #cfd8dc;padding:6px}.resultListBox th{background:#fff3cd}
+.individualTag{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:6px 10px;font-weight:900}.rankEditInput{width:95%;font-size:16px;padding:5px;border:1px solid #b0bec5;border-radius:8px}.miniBtn{font-size:14px;padding:5px 8px;margin:2px}.practicePanel{background:#fff;border-radius:22px;padding:12px;margin-top:10px;box-shadow:0 6px 16px rgba(0,0,0,.12);text-align:center}.practicePanel button{font-size:clamp(16px,2vw,24px)}.resultTitle{font-size:clamp(40px,7vw,84px);font-weight:900}@media(max-width:850px){body{overflow:auto}.setupGrid{grid-template-columns:1fr}.topbar{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.matchArea{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="setup" class="screen active"><h1>🏆 全螢幕單字競賽神器</h1><div class="setupGrid"><div class="card"><h2>① 單字庫：可隨時增加 / 減少</h2><p class="small">格式：英文,中文。每一行一組。</p><textarea id="wordInput">tease,V.逗弄;取笑
+absent,Adj.缺席的
+confident,ADJ.自信的
+engine,N.引擎
+raise,V.舉起;提高
+participate,V.參與，參加
+Antarctica,N.南極洲
+entrance,N.入口
+public,ADJ.大眾的
+transportation,N.運輸
+occupation,N.職業;工作
+reusable,ADJ.可重複使用的
+condition,N.狀況；狀態
+affect,N.影響
+drama,N.戲劇;舞臺劇
+environment,N.環境
+reduce,V.減少
+technology,N.技術
+command,N.命令
+describe,V.描述
+automated,ADJ.自動化的
+frontier,N.國境，邊境
+imagination,N.想像力
+located,ADJ.位於
+scholarship,N.獎學金
+emcee,N.司儀
+element,N.部件;要素
+composition,N.成分;構成;結構
+argue,V.爭論
+corner,N.角落
+assistant,N.助手
+Sydney,N.雪梨
+opera,N.歌劇
+insect,N.昆蟲
+pleasure,N.愉快
+device,N.裝置
+respond,V.回答，作答
+structure,N.結構;構造
+diaper,N.尿布
+choose,V.選擇;挑選
+course,N.課程;科目
+achieve,V.完成；達到
+attitude,N.態度
+clerk,N.店員
+deal,V.處理，對付
+approach,V.靠近；接近
+convey,V.表達，傳達
+cooperate,V.合作，協作
+medical,ADJ.醫療的
+patient,ADJ.有耐心的</textarea>
+<hr>
+<h2>文法題庫：可自行新增 / 減少</h2>
+<p class="small">格式：題目|選項A|選項B|選項C|選項D|正確答案字母|解析。每一行一題。</p>
+<textarea id="grammarInput" style="display:none" style="height:190px">She _____ to Japan three times.|has been|has gone|went|go|A|「曾經去過」用 have/has been to。
+Rita became much angrier because she found someone _____ her vase.|break|broke|broken|to break|A|find + 受詞 + 原形動詞，表示發現某人做某事。
+It is time _____ home.|go|to go|going|went|B|It is time to + 原形動詞。
+I am tired _____ waiting.|of|with|at|for|A|be tired of 表示厭倦某事。
+She said that she _____ see me next spring.|will|would|can|may|B|直接引述改間接引述，will 通常改 would。</textarea>
+<div class="row"><button class="gray" onclick="clearWords()">清空單字</button><button class="blue" onclick="addBlankWord()">新增一格單字</button><button class="green" onclick="saveQuestionBanks()">💾 記憶題庫</button><button class="danger" onclick="clearQuestionBanks()">🗑 清除記憶題庫</button></div><p class="small">📌 單字與文法會自動記憶在此電腦，也可一鍵清除。</p></div><div class="card"><h2>② 比賽設定</h2>
+
+<div class="setupSection">
+  <h3>👥 參賽者 / 組別名稱</h3>
+  <p class="small">可填學生姓名或組名。若要 A 組、B 組比時間，就填 A組、B組即可。</p>
+  <div class="row"><label>參賽數：</label><select id="teamCount" onchange="renderTeamInputs()"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  <div id="teamInputs" class="teamInputs participantBox"></div><div class="row"><label>本輪參賽者：</label><select id="activeTeam"><option value="-1">無組別（只用座號）</option></select><label>座號：</label><select id="activeSeat"></select></div><div class="small">👉 每一輪開始前選擇是哪一組／哪一個座號上場（不會再固定A組）。座號可選 1–50。</div>
+</div>
+
+<div class="setupSection">
+  <h3>🎮 遊戲與計分方式</h3>
+  <div class="row">
+    <label>題型：</label>
+    <select id="direction">
+      <option value="en2ch">問英文 → 答中文</option>
+      <option value="ch2en">問中文 → 答英文</option>
+      <option value="mix">中英混合隨機</option>
+    </select>
+  </div>
+  <div class="row">
+    <label>競賽方式：</label>
+    <select id="competitionMode">
+      <option value="score">比積分：答對加分，答錯扣分</option>
+      <option value="time">比時間：完成全部測驗看誰最快</option>
+    </select>
+  </div>
+  <div class="row"><label>參賽模式：</label><select id="participantMode"><option value="solo">單人練習（自己玩）</option><option value="team">組別競賽</option><option value="individual">個人競賽</option></select><label>個人姓名：</label><input id="individualName" placeholder="可填姓名，不填則用座號" style="width:180px"></div>
+  <div class="modeHint">「配對快手」最適合比時間；A組完成一輪後，再換B組玩，結果頁會列出剛剛參賽秒數。</div>
+</div>
+
+<div class="setupSection">
+  <h3>📌 出題範圍與題數</h3>
+  <div class="row">
+    <label>題號範圍：</label>
+    從第 <input id="rangeStart" class="numInput" type="number" min="1" value="1"> 題
+    到第 <input id="rangeEnd" class="numInput" type="number" min="1" value="10"> 題
+  </div>
+  <div class="small">說明：題號就是左邊單字庫「第幾行」。例如填 1 到 50，就只會從前50個單字出題。</div>
+  <div class="row">
+    <label>比賽題數：</label><input id="questionLimit" class="numInput" type="number" min="1" value="10"> 題
+    <label>出題順序：</label><select id="orderMode"><option value="random">範圍內隨機出題</option><option value="order">照題號順序出題</option></select>
+  </div>
+</div>
+
+<div class="setupSection">
+  <h3>⏱ 時間設定</h3>
+  <div class="row">
+    <label>遊戲倒數秒數：</label>
+    <select id="seconds">
+      <option>10</option><option>20</option><option>30</option><option>60</option><option selected>90</option><option>120</option><option>180</option><option>300</option>
+    </select>
+    <label>選項數：</label><select id="choiceCount"><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+  </div>
+</div>
+
+<hr>
+<button class="primary" onclick="startQuiz()">💣 選擇搶答</button><button class="green" onclick="startPersonalPractice()">🌱 個人選擇練習</button><button class="blue" onclick="startSoloMatch()">🧩 個人配對練習</button><button class="purple" onclick="startSoloSpell()">🔤 個人拼字練習</button><button class="primary" onclick="startSoloCrossword()">🧠 個人拼字填格</button>
+<button class="primary" onclick="startMatch()">⚡ 配對快手</button>
+<button class="purple" onclick="startSpell()">🔤 拼字快手</button>
+<button class="green" style="display:none">📝 文法選擇</button>
+<button class="purple" onclick="startCrossword()">🧩 拼字填格</button>
+<button class="green" onclick="goFullscreen()">全螢幕</button>
+<button class="blue" onclick="showRecentResults()">📊 剛剛參賽結果</button><button class="purple" onclick="showIndividualResults()">👤 個人排行榜</button>
+<p class="small">建議：若要 A組/B組比時間，請選「比時間」，每組輪流按配對快手開始。</p></div></div></section>
+<section id="quiz" class="screen"><div class="fullGame"><div class="topbar"><div class="scoreboard" id="scoreboard"></div><div class="info"><span>⏱ <b id="timer">90</b></span><span>📌 <b id="progress">1/10</b></span><span>🎯 <b id="turnName">A隊</b></span></div><div class="bottomBtns"><button class="gray" onclick="skipQuestion()">跳過</button><button class="danger" onclick="endGame()">結束</button></div></div><div class="questionBox"><div><div class="qLabel" id="qLabel">問英文 → 答中文</div><div class="qWord" id="qWord">science</div></div></div><div class="choices" id="choices"></div></div></section>
+<section id="match" class="screen"><div class="fullGame"><div class="topbar"><div class="scoreboard" id="mscoreboard"></div><div class="info"><span>⏱ 倒數 <b id="mtimer">90</b></span><span>⏳ 已用 <b id="melapsed">0</b> 秒</span><span>✅ <b id="matchedCount">0</b>/<b id="matchLimitShow">10</b></span><span>🎯 <b id="mturnName">A隊</b></span></div><div class="bottomBtns"><button class="danger" onclick="endGame()">結束</button></div></div><div class="matchArea"><div class="list"><h2 id="leftTitle">英文</h2><div id="leftList"></div></div><div class="list"><h2 id="rightTitle">中文</h2><div id="rightList"></div></div></div></div></section>
+<section id="spell" class="screen"><div class="fullGame"><div class="topbar"><div class="scoreboard" id="sscoreboard"></div><div class="info"><span>⏱ <b id="stimer">90</b></span><span>🔤 <b id="sprogress">1/10</b></span><span>🎯 <b id="sturnName">A隊</b></span></div><div class="bottomBtns"><button class="gray" onclick="clearSpellAnswer()">重拼</button><button class="gray" onclick="skipSpell()">跳過</button><button class="danger" onclick="endGame()">結束</button></div></div><div class="spellWrap"><div class="meaningBox"><div class="qLabel">請拼出這個中文的英文單字</div><div class="meaning" id="spellMeaning">N.科技</div></div><div class="answerZone" id="answerZone"></div><div class="letterBank" id="letterBank"></div></div></div></section>
+
+<section id="grammar" class="screen">
+  <div class="fullGame">
+    <div class="topbar">
+      <div class="scoreboard" id="gscoreboard"></div>
+      <div class="info"><span>⏱ <b id="gtimer">90</b></span><span>📝 <b id="gprogress">1/10</b></span><span>🎯 <b id="gturnName">A隊</b></span></div>
+      <div class="bottomBtns"><button class="gray" onclick="skipGrammar()">跳過</button><button class="danger" onclick="endGame()">結束</button></div>
+    </div>
+    <div class="grammarQuestion"><div><div class="qLabel" style="text-align:center">請選出正確答案</div><div class="grammarText" id="grammarText"></div><div class="explainBox" id="grammarExplain"></div></div></div>
+    <div class="grammarChoices" id="grammarChoices"></div>
+  </div>
+</section>
+
+<section id="crossword" class="screen"><div class="fullGame"><div class="topbar"><div class="scoreboard" id="xscoreboard"></div><div class="info"><span>⏱ <b id="xtimer">90</b></span><span>🧩 完成 <b id="xdone">0</b>/<b id="xtotal">0</b></span><span>🎯 <b id="xturnName">A隊</b></span></div><div class="bottomBtns"><button class="gray" onclick="checkCrossword()">檢查答案</button><button class="gray" onclick="revealCrossword()">顯示答案</button><button class="danger" onclick="endGame()">結束</button></div></div><div class="crossWrap"><div><div class="crossBoard"><div id="crossGrid" class="crossGrid"></div></div><div class="keypad" id="keypad"></div></div><div class="cluePanel"><h2>線索 Clues</h2><div class="small">依照中文提示，把英文單字填進格子。</div><h3>Across ➜</h3><div id="acrossClues"></div><h3>Down ⬇</h3><div id="downClues"></div></div></div></div></section>
+
+<section id="practice" class="screen">
+  <div class="fullGame">
+    <div class="topbar">
+      <div class="scoreboard"><div class="teamBox current"><div class="teamName">個人練習</div><div class="score" id="practiceScore">0</div></div></div>
+      <div class="info"><span>🌱 不限時</span><span>📌 <b id="practiceProgress">1/50</b></span><span>✅ 答對 <b id="practiceCorrect">0</b></span></div>
+      <div class="bottomBtns"><button class="gray" onclick="practicePrev()">上一題</button><button class="gray" onclick="practiceNext()">下一題</button><button class="danger" onclick="showScreen('setup')">結束練習</button></div>
+    </div>
+    <div class="questionBox">
+      <div>
+        <div class="qLabel" id="practiceLabel">個人練習：看英文選中文</div>
+        <div class="qWord" id="practiceWord"></div>
+        <div class="explainBox" id="practiceExplain"></div>
+      </div>
+    </div>
+    <div class="choices" id="practiceChoices"></div>
+    <div class="practicePanel">
+      <button class="blue" onclick="togglePracticeDirection()">切換：英→中 / 中→英</button>
+      <button class="purple" onclick="shufflePractice()">重新隨機</button>
+      <button class="gray" onclick="resetPractice()">從第一題開始</button>
+    </div>
+  </div>
+</section>
+
+<section id="soloMatch" class="screen">
+  <div class="fullGame">
+    <div class="topbar">
+      <div class="scoreboard"><div class="teamBox current"><div class="teamName">個人配對</div><div class="score" id="soloMatchScore">0</div></div></div>
+      <div class="info"><span>🌱 不限時</span><span>✅ <b id="soloMatchedCount">0</b>/<b id="soloMatchTotal">0</b></span></div>
+      <div class="bottomBtns"><button class="gray" onclick="startSoloMatch()">重新開始</button><button class="danger" onclick="showScreen('setup')">結束練習</button></div>
+    </div>
+    <div class="matchArea">
+      <div class="list"><h2>英文</h2><div id="soloLeftList"></div></div>
+      <div class="list"><h2>中文</h2><div id="soloRightList"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="soloSpell" class="screen">
+  <div class="fullGame">
+    <div class="topbar">
+      <div class="scoreboard"><div class="teamBox current"><div class="teamName">個人拼字</div><div class="score" id="soloSpellScore">0</div></div></div>
+      <div class="info"><span>🌱 不限時</span><span>🔤 <b id="soloSpellProgress">1/50</b></span></div>
+      <div class="bottomBtns"><button class="gray" onclick="clearSoloSpell()">重拼</button><button class="gray" onclick="nextSoloSpell()">下一題</button><button class="danger" onclick="showScreen('setup')">結束練習</button></div>
+    </div>
+    <div class="spellWrap">
+      <div class="meaningBox"><div class="qLabel">請拼出這個中文的英文單字</div><div class="meaning" id="soloSpellMeaning"></div></div>
+      <div class="answerZone" id="soloAnswerZone"></div>
+      <div class="letterBank" id="soloLetterBank"></div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="screen"><div class="result"><div class="card"><div class="resultTitle" id="winner">比賽結束！</div><h2 id="finalScore"></h2><button class="primary" onclick="showScreen('setup')">回設定頁</button><button class="blue" onclick="showRankManager()">更新排行榜</button><button class="primary" onclick="startQuiz()">再玩選擇題</button><button class="primary" onclick="startMatch()">再玩配對題</button><button class="purple" onclick="startSpell()">再玩拼字題</button><button class="green" style="display:none">再玩文法選擇</button><button class="purple" onclick="startCrossword()">再玩拼字填格</button></div></div></section>
+
+<script>
+// 宣告 quizWords 用來儲存本輪專用的題目陣列
+let allWords=[],gameWords=[],quizWords=[],teams=[],scores=[],turn=0,asked=0,limit=10,timeLeft=90,timerId=null,currentQ=null,currentDir="en2ch",sequenceIndex=0,selected=null,matched=0,spellPicked=[];
+let matchStartTime=0,matchElapsedId=null,matchFinished=false; 
+let recentResults=JSON.parse(localStorage.getItem("recentResults_v2")||"[]");
+let matchRecords=JSON.parse(localStorage.getItem("matchRecords_v1")||"[]");
+let individualRecords=JSON.parse(localStorage.getItem("individualRecords_v1")||"[]");
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function goFullscreen(){document.documentElement.requestFullscreen?.()}
+
+function renderTeamInputs(){
+  let n=Number($("teamCount").value),box=$("teamInputs"),sel=$("activeTeam"),seat=$("activeSeat");
+  box.innerHTML=""; sel.innerHTML='<option value="-1">無組別（只用座號）</option>';
+  for(let i=0;i<n;i++){
+    let name=String.fromCharCode(65+i)+"隊";
+    let inp=document.createElement("input");
+    inp.id="team"+i; inp.value=name;
+    box.appendChild(inp);
+    let opt=document.createElement("option");
+    opt.value=i; opt.textContent=name;
+    sel.appendChild(opt);
+  }
+  if(seat && seat.options.length===0){
+    for(let i=1;i<=50;i++){
+      let opt=document.createElement("option");
+      opt.value=i; opt.textContent=i+"號";
+      seat.appendChild(opt);
+    }
+  }
+}
+renderTeamInputs();
+
+function clearWords(){$("wordInput").value=""}
+function addBlankWord(){$("wordInput").value+="\n英文,中文"}
+
+function parseWords(){
+  let lines=$("wordInput").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  allWords=lines.map((line,idx)=>{
+    let p=line.split(/[,，\t]/);
+    if(p.length<2)return null;
+    return{no:idx+1,en:p[0].trim(),ch:p.slice(1).join("，").trim()}
+  }).filter(w=>w&&w.en&&w.ch);
+  
+  if(allWords.length<2){alert("至少需要 2 組單字喔！");return false}
+  let s=Math.max(1,Number($("rangeStart").value)||1),e=Math.min(allWords.length,Number($("rangeEnd").value)||allWords.length);
+  if(s>e){let t=s;s=e;e=t}
+  gameWords=allWords.slice(s-1,e);
+  if(gameWords.length<2){alert("範圍內至少需要 2 組單字喔！");return false}
+  limit=Math.min(Number($("questionLimit").value)||gameWords.length,gameWords.length);
+  if(limit<1)limit=1;
+  if(!$("rangeEnd").value||Number($("rangeEnd").value)>allWords.length)$("rangeEnd").value=allWords.length;
+  
+  // 重要：在此處建立「本輪遊戲專用」題目集，解決隨機重複出題問題
+  if($("orderMode").value==="random") {
+    quizWords = shuffle(gameWords); // 隨機模式：直接把範圍內的單字庫洗牌
+  } else {
+    quizWords = [...gameWords];    // 順序模式：按照範圍內的單字順序
+  }
+  return true;
+}
+
+function loadTeams(){
+  let n=Number($("teamCount").value);
+  teams=[];scores=[];
+  for(let i=0;i<n;i++){
+    teams.push($("team"+i)?.value||String.fromCharCode(65+i)+"隊");
+    scores.push(0)
+  }
+  let sel=$("activeTeam");
+  turn= sel? Number(sel.value||0):0;
+  asked=0;sequenceIndex=0
+}
+
+function makeScoreboard(target){
+  $(target).innerHTML="";
+  teams.forEach((name,i)=>{
+    let d=document.createElement("div");
+    d.className="teamBox"+(i===turn?" current":"");
+    d.innerHTML=`<div class="teamName">${name}</div><div class="score">${scores[i]}</div>`;
+    $(target).appendChild(d)
+  });
+  ["turnName","mturnName","sturnName","","gturnName","xturnName"].forEach(id=>{if($(id))$(id).textContent=teams[turn]})
+}
+
+function updateBoards(){
+  ["scoreboard","mscoreboard","sscoreboard","","gscoreboard","xscoreboard"].forEach(id=>{if($(id))makeScoreboard(id)})
+}
+
+function switchTurn(){
+  if($("participantMode")?.value!=="solo") turn=(turn+1)%teams.length;
+  updateBoards()
+}
+
+function sound(type){
+  try{
+    let ctx=new(window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=type==="ok"?880:180;gain.gain.value=.08;osc.start();
+    setTimeout(()=>{osc.stop();ctx.close()},160)
+  }catch(e){}
+}
+
+function startTimer(id){
+  clearInterval(timerId);
+  timeLeft=Number($("seconds").value);
+  $(id).textContent=timeLeft;
+  timerId=setInterval(()=>{timeLeft--;$(id).textContent=timeLeft;if(timeLeft<=0)endGame()},1000)
+}
+
+// 修正後的題目抽選邏輯：改從已處理好（洗牌過或排序過）的 quizWords 內依序拿取
+function pickWord(){
+  let w=quizWords[sequenceIndex%quizWords.length];
+  sequenceIndex++;
+  return w;
+}
+
+function getDirection(){let d=$("direction").value;return d==="mix"?(Math.random()<.5?"en2ch":"ch2en"):d}
+
+function startQuiz(){if(!parseWords())return;loadTeams();showScreen("quiz");updateBoards();startTimer("timer");nextQuestion()}
+
+function nextQuestion(){
+  if(asked>=limit){endGame();return}
+  asked++;
+  currentDir=getDirection();
+  currentQ=pickWord();
+  $("qLabel").textContent=currentDir==="en2ch"?"問英文 → 答中文":"問中文 → 答英文";
+  $("qWord").textContent=currentDir==="en2ch"?currentQ.en:currentQ.ch;
+  $("progress").textContent=asked+"/"+limit;
+  let optionCount=Math.min(Number($("choiceCount").value),gameWords.length),options=shuffle(gameWords.filter(w=>w!==currentQ)).slice(0,optionCount-1);
+  options.push(currentQ);
+  options=shuffle(options);
+  $("choices").innerHTML="";
+  options.forEach(opt=>{
+    let b=document.createElement("button");
+    b.className="choice";
+    b.textContent=currentDir==="en2ch"?opt.ch:opt.en;
+    b.onclick=()=>{
+      document.querySelectorAll(".choice").forEach(x=>x.disabled=true);
+      if(opt.en===currentQ.en){
+        b.classList.add("correct");scores[turn]+=10;sound("ok");updateBoards();setTimeout(nextQuestion,650)
+      }else{
+        b.classList.add("wrong");scores[turn]=Math.max(0,scores[turn]-5);sound("bad");updateBoards();setTimeout(()=>{switchTurn();nextQuestion()},850)
+      }
+    };
+    $("choices").appendChild(b)
+  })
+}
+
+function skipQuestion(){switchTurn();nextQuestion()}
+
+function startMatch(){if(!parseWords())return;loadTeams();selected=null;matched=0;matchFinished=false;showScreen("match");updateBoards();startTimer("mtimer");startMatchElapsed();renderMatch()}
+
+function renderMatch(){
+  // 配對題也同步改用已排序或洗牌好的 quizWords
+  let pool=quizWords.slice(0,limit);
+  $("matchedCount").textContent=0;
+  $("matchLimitShow").textContent=pool.length;
+  let dir=$("direction").value==="ch2en"?"ch2en":"en2ch";
+  $("leftTitle").textContent=dir==="en2ch"?"英文":"中文";
+  $("rightTitle").textContent=dir==="en2ch"?"中文":"英文";
+  $("leftList").innerHTML="";
+  $("rightList").innerHTML="";
+  shuffle(pool).forEach(w=>{
+    let b=document.createElement("button");
+    b.className="matchItem";
+    b.dataset.en=w.en;
+    b.textContent=dir==="en2ch"?w.en:w.ch;
+    b.onclick=()=>{
+      document.querySelectorAll("#leftList .matchItem").forEach(x=>x.classList.remove("selected"));
+      b.classList.add("selected");
+      selected=w
+    };
+    $("leftList").appendChild(b)
+  });
+  shuffle(pool).forEach(w=>{
+    let b=document.createElement("button");
+    b.className="matchItem";
+    b.dataset.en=w.en;
+    b.textContent=dir==="en2ch"?w.ch:w.en;
+    b.onclick=()=>{
+      if(!selected)return;
+      if(selected.en===w.en){
+        scores[turn]+=10;matched++;$("matchedCount").textContent=matched;sound("ok");b.classList.add("done");
+        document.querySelectorAll("#leftList .matchItem").forEach(x=>{if(x.dataset.en===w.en)x.classList.add("done")});
+        selected=null;updateBoards();
+        if(matched>=pool.length){finishMatch();setTimeout(endGame,800)}
+      }else{
+        if(($("competitionMode")?.value||"score")==="score"){scores[turn]=Math.max(0,scores[turn]-5);switchTurn()}
+        sound("bad");selected=null;
+        document.querySelectorAll("#leftList .matchItem").forEach(x=>x.classList.remove("selected"));
+        updateBoards()
+      }
+    };
+    $("rightList").appendChild(b)
+  })
+}
+
+function activeParticipantLabel(){
+  const seat = $("activeSeat") ? $("activeSeat").value : "";
+  const name = $("individualName") ? $("individualName").value.trim() : "";
+  const mode = $("participantMode") ? $("participantMode").value : "team";
+  const sel = $("activeTeam") ? Number($("activeTeam").value) : 0;
+  if(mode === "solo"){ return name || "自己練習"; }
+  if(mode === "individual"){
+    return name ? name + (seat ? "／"+seat+"號" : "") : (seat ? seat+"號" : "個人");
+  }
+  if(sel === -1){
+    return name ? name + (seat ? "／"+seat+"號" : "") : (seat ? seat+"號" : "本輪");
+  }
+  const teamName = teams[turn] || "本輪";
+  return seat ? teamName+"／"+seat+"號" : teamName;
+}
+
+function showGameOverThenResult(){
+  setTimeout(()=>{ alert("遊戲結束！"); showScreen("result"); }, 80);
+}
+
+function startMatchElapsed(){
+  clearInterval(matchElapsedId);
+  matchStartTime=Date.now();
+  if($("melapsed")) $("melapsed").textContent="0";
+  matchElapsedId=setInterval(()=>{
+    if($("melapsed")) $("melapsed").textContent=Math.floor((Date.now()-matchStartTime)/1000);
+  },500);
+}
+
+function finishMatch(){
+  if(matchFinished) return;
+  matchFinished=true;
+  clearInterval(matchElapsedId);
+  const seconds=Math.floor((Date.now()-matchStartTime)/1000);
+  const max=Math.max(...scores);
+  const winners=activeParticipantLabel();
+  const mode=$("competitionMode")?.value||"score";
+  const record={team:winners,seconds:seconds,score:max,mode:mode,time:new Date().toLocaleString()};
+  matchRecords.push(record);
+  matchRecords.sort((a,b)=>a.seconds-b.seconds);
+  matchRecords=matchRecords.slice(0,20);
+  localStorage.setItem("matchRecords_v1",JSON.stringify(matchRecords));
+  recentResults.unshift(record);
+  recentResults=recentResults.slice(0,30);
+  localStorage.setItem("recentResults_v2",JSON.stringify(recentResults));
+  saveIndividualRecord(record);
+  if($("melapsed")) $("melapsed").textContent=seconds;
+}
+
+function saveIndividualRecord(record){
+  const mode = $("participantMode") ? $("participantMode").value : "team";
+  if(mode !== "individual") return;
+  individualRecords.unshift(record);
+  individualRecords = individualRecords.slice(0,50);
+  localStorage.setItem("individualRecords_v1", JSON.stringify(individualRecords));
+}
+
+function individualRecordHtml(){
+  if(!individualRecords.length) return "";
+  let rows = individualRecords.map((r,i)=>`<tr><td>${i+1}</td><td>${r.team}</td><td>${r.seconds ?? "-"} 秒</td><td>${r.score ?? "-"}</td><td>${r.mode==="time"?"比時間":"比積分"}</td><td>${r.time}</td></tr>`).join("");
+  return `<div class="resultListBox"><h2>👤 個人競賽排行榜</h2><table><tr><th>次序</th><th>個人</th><th>完成秒數</th><th>分數</th><th>模式</th><th>時間</th></tr>${rows}</table><button class="danger" onclick="clearIndividualRecords()">清除個人排行榜</button></div>`;
+}
+
+function clearIndividualRecords(){
+  if(!confirm("確定清除個人排行榜？")) return;
+  individualRecords=[];
+  localStorage.removeItem("individualRecords_v1");
+  if($("finalScore")) $("finalScore").innerHTML=matchRecordHtml();
+}
+
+function matchRecordHtml(){
+  let html="";
+  if(matchRecords.length){
+    let rows=matchRecords.map((r,i)=>`<tr>
+      <td>${i+1}</td>
+      <td><input class="rankEditInput" id="rankTeam${i}" value="${r.team||""}"></td>
+      <td><input class="rankEditInput" id="rankSeconds${i}" type="number" value="${r.seconds||0}"></td>
+      <td><input class="rankEditInput" id="rankScore${i}" type="number" value="${r.score||0}"></td>
+      <td>${r.mode==="time"?"比時間":"比積分"}</td>
+      <td>${r.time||""}</td>
+      <td><button class="green miniBtn" onclick="updateRankRecord(${i})">更新</button><button class="danger miniBtn" onclick="deleteRankRecord(${i})">刪除</button></td>
+    </tr>`).join("");
+    html=`<div class="matchRecordBox"><h2>🏆 總排行榜 (配對快手前20名)</h2><table><tr><th>名次</th><th>組別/隊伍/座號</th><th>秒數</th><th>分數</th><th>模式</th><th>時間</th><th>操作</th></tr>${rows}</table><button class="danger" onclick="clearMatchRecords()">🗑 清空總排行榜</button></div>`;
+  }
+  return html + individualRecordHtml();
+}
+
+function updateRankRecord(idx){
+  if(matchRecords[idx]){
+    matchRecords[idx].team=$("rankTeam"+idx).value;
+    matchRecords[idx].seconds=Number($("rankSeconds"+idx).value);
+    matchRecords[idx].score=Number($("rankScore"+idx).value);
+    matchRecords.sort((a,b)=>a.seconds-b.seconds);
+    localStorage.setItem("matchRecords_v1",JSON.stringify(matchRecords));
+    alert("更新成功！");
+    $("finalScore").innerHTML=matchRecordHtml();
+  }
+}
+
+function deleteRankRecord(idx){
+  if(confirm("確定刪除此筆排名資料？")){
+    matchRecords.splice(idx,1);
+    localStorage.setItem("matchRecords_v1",JSON.stringify(matchRecords));
+    $("finalScore").innerHTML=matchRecordHtml();
+  }
+}
+
+function clearMatchRecords(){
+  if(confirm("確定要清空排行榜嗎？不可復原喔！")){
+    matchRecords=[];
+    localStorage.removeItem("matchRecords_v1");
+    $("finalScore").innerHTML=matchRecordHtml();
+  }
+}
+
+function showRecentResults(){
+  showScreen("result");
+  $("winner").textContent="📊 剛剛參賽結果";
+  let rows=recentResults.map((r,i)=>`<tr><td>${r.team}</td><td>${r.seconds} 秒</td><td>${r.score}</td><td>${r.mode==="time"?"比時間":"比積分"}</td><td>${r.time}</td></tr>`).join("");
+  $("finalScore").innerHTML=recentResults.length?`<div class="resultListBox"><table><tr><th>參賽者</th><th>秒數</th><th>分數</th><th>模式</th><th>時間</th></tr>${rows}</table></div>`: "目前沒有剛剛參賽的紀錄。";
+}
+
+function showIndividualResults(){
+  showScreen("result");
+  $("winner").textContent="👤 個人排行榜";
+  $("finalScore").innerHTML=individualRecordHtml() || "目前沒有個人競賽紀錄。";
+}
+
+function showRankManager(){
+  showScreen("result");
+  $("winner").textContent="⚙️ 排行榜管理";
+  $("finalScore").innerHTML=matchRecordHtml() || "目前沒有排行榜紀錄。";
+}
+
+function endGame(){
+  clearInterval(timerId);
+  clearInterval(matchElapsedId);
+  finishMatch();
+  showScreen("result");
+  let max=Math.max(...scores),winTeam=[];
+  teams.forEach((t,i)=>{if(scores[i]===max)winTeam.push(t)});
+  $("winner").textContent=$("participantMode")?.value==="solo"?"完成練習！": winTeam.join(" & ")+" 獲勝！";
+  let sHTML="<ul>";
+  teams.forEach((t,i)=>{sHTML+=`<li>${t}：${scores[i]} 分</li>`});
+  sHTML+="</ul>";
+  if(($("competitionMode")?.value||"score")==="time" && $("melapsed")){
+    sHTML+=`<p style="color:#26a69a; font-size:28px;">⏱ 本輪總花費時間：<b>${$("melapsed").textContent}</b> 秒</p>`;
+  }
+  $("finalScore").innerHTML=sHTML + matchRecordHtml();
+}
+
+// 拼字快手同步調整
+function startSpell(){if(!parseWords())return;loadTeams();showScreen("spell");updateBoards();startTimer("stimer");nextSpell()}
+
+function nextSpell(){
+  if(asked>=limit){endGame();return}
+  asked++;
+  currentQ=pickWord();
+  $("sprogress").textContent=asked+"/"+limit;
+  $("spellMeaning").textContent=currentQ.ch;
+  spellPicked=[];
+  renderSpellZone()
+}
+
+function renderSpellZone(){
+  let az=$("answerZone"),lb=$("letterBank");
+  az.innerHTML="";lb.innerHTML="";
+  let word=currentQ.en.toLowerCase();
+  for(let i=0;i<word.length;i++){
+    let d=document.createElement("div");
+    d.className="slot";
+    if(spellPicked[i]){
+      d.textContent=spellPicked[i].char;
+      d.onclick=()=>{
+        let srcIdx=spellPicked[i].srcIdx;
+        spellPicked[i]=null;
+        let btn=$("letterBtn"+srcIdx);
+        if(btn)btn.classList.remove("used");
+        renderSpellZone();
+        checkSpellAnswer()
+      }
+    }
+    az.appendChild(d)
+  }
+  let arr=word.split("").map((c,i)=>({char:c,idx:i}));
+  arr=shuffle(arr);
+  arr.forEach(item=>{
+    let b=document.createElement("button");
+    b.className="letter";
+    b.id="letterBtn"+item.idx;
+    b.textContent=item.char;
+    let isUsed=spellPicked.some(p=>p&&p.srcIdx===item.idx);
+    if(isUsed)b.classList.add("used");
+    b.onclick=()=>{
+      if(b.classList.contains("used"))return;
+      let emptyIdx=spellPicked.findIndex(x=>!x);
+      if(emptyIdx===-1&&spellPicked.length<word.length)emptyIdx=spellPicked.length;
+      if(emptyIdx!==-1&&emptyIdx<word.length){
+        spellPicked[emptyIdx]={char:item.char,srcIdx:item.idx};
+        b.classList.add("used");
+        renderSpellZone();
+        checkSpellAnswer()
+      }
+    };
+    lb.appendChild(b)
+  })
+}
+
+function clearSpellAnswer(){
+  spellPicked=[];
+  document.querySelectorAll("#letterBank .letter").forEach(b=>b.classList.remove("used"));
+  renderSpellZone()
+}
+
+function checkSpellAnswer(){
+  let target=currentQ.en.toLowerCase();
+  let currentStr="";
+  for(let i=0;i<target.length;i++){
+    if(spellPicked[i])currentStr+=spellPicked[i].char;else currentStr+=" "
+  }
+  if(currentStr===target){
+    sound("ok");
+    scores[turn]+=10;
+    updateBoards();
+    document.querySelectorAll(".slot").forEach(s=>s.classList.add("correct"));
+    setTimeout(nextSpell,700)
+  }else if(!currentStr.includes(" ")&&currentStr.length===target.length){
+    sound("bad");
+    scores[turn]=Math.max(0,scores[turn]-3);
+    updateBoards();
+    document.querySelectorAll(".slot").forEach(s=>s.classList.add("wrong"));
+    setTimeout(()=>{
+      document.querySelectorAll(".slot").forEach(s=>s.classList.remove("wrong"));
+      clearSpellAnswer();
+      switchTurn()
+    },800)
+  }
+}
+
+function skipSpell(){switchTurn();nextSpell()}
+
+function saveQuestionBanks(){
+  localStorage.setItem("savedWordBank_v1",$("wordInput").value);
+  localStorage.setItem("savedGrammarBank_v1",$("grammarInput").value);
+  alert("題庫已成功記憶在瀏覽器中！")
+}
+
+function loadQuestionBanks(){
+  let w=localStorage.getItem("savedWordBank_v1");
+  let g=localStorage.getItem("savedGrammarBank_v1");
+  if(w)$("wordInput").value=w;
+  if(g)$("grammarInput").value=g
+}
+loadQuestionBanks();
+
+function clearQuestionBanks(){
+  if(confirm("確定要清除本機記憶的題庫嗎？（這不會清空目前的輸入框，只會刪除記憶庫）")){
+    localStorage.removeItem("savedWordBank_v1");
+    localStorage.removeItem("savedGrammarBank_v1");
+    alert("本機記憶題庫已清除！")
+  }
+}
+
+let practiceWords=[],practiceIndex=0,practiceDir="en2ch",practiceCorrectCount=0;
+function startPersonalPractice(){
+  if(!parseWords())return;
+  showScreen("practice");
+  practiceWords=shuffle(gameWords);
+  practiceIndex=0;
+  practiceCorrectCount=0;
+  practiceDir=$("direction").value==="ch2en"?"ch2en":"en2ch";
+  $("practiceCorrect").textContent="0";
+  renderPracticeQuestion()
+}
+
+function togglePracticeDirection(){
+  practiceDir=practiceDir==="en2ch"?"ch2en":"en2ch";
+  renderPracticeQuestion()
+}
+
+function shufflePractice(){
+  practiceWords=shuffle(gameWords);
+  practiceIndex=0;
+  renderPracticeQuestion()
+}
+
+function resetPractice(){
+  practiceIndex=0;
+  renderPracticeQuestion()
+}
+
+function renderPracticeQuestion(){
+  if(!practiceWords.length)return;
+  let q=practiceWords[practiceIndex];
+  $("practiceProgress").textContent=(practiceIndex+1)+"/"+practiceWords.length;
+  $("practiceLabel").textContent=practiceDir==="en2ch"?"個人練習：看英文選中文":"個人練習：看中文選英文";
+  $("practiceWord").textContent=practiceDir==="en2ch"?q.en:q.ch;
+  $("practiceExplain").style.display="none";
+  let optionCount=Math.min(Number($("choiceCount").value),gameWords.length),options=shuffle(gameWords.filter(w=>w!==q)).slice(0,optionCount-1);
+  options.push(q);
+  options=shuffle(options);
+  let box=$("practiceChoices");
+  box.innerHTML="";
+  options.forEach(opt=>{
+    let b=document.createElement("button");
+    b.className="choice";
+    b.textContent=practiceDir==="en2ch"?opt.ch:opt.en;
+    b.onclick=()=>{
+      document.querySelectorAll("#practiceChoices .choice").forEach(x=>x.disabled=true);
+      if(opt.en===q.en){
+        b.classList.add("correct");
+        sound("ok");
+        practiceCorrectCount++;
+        $("practiceCorrect").textContent=practiceCorrectCount;
+        setTimeout(practiceNext,800)
+      }else{
+        b.classList.add("wrong");
+        sound("bad");
+        $("practiceExplain").style.display="block";
+        $("practiceExplain").innerHTML=`正確答案：<br><b>${q.en}</b> <br> ${q.ch}`;
+        document.querySelectorAll("#practiceChoices .choice").forEach(x=>{
+          if(x.textContent=== (practiceDir==="en2ch"?q.ch:q.en)) x.classList.add("correct")
+        })
+      }
+    };
+    box.appendChild(b)
+  })
+}
+
+function practiceNext(){
+  if(practiceIndex<practiceWords.length-1){
+    practiceIndex++;
+    renderPracticeQuestion()
+  }else{
+    alert(`恭喜！你已練習完全部 ${practiceWords.length} 個單字！\n共答對 ${practiceCorrectCount} 題！`)
+  }
+}
+
+function practicePrev(){
+  if(practiceIndex>0){
+    practiceIndex--;
+    renderPracticeQuestion()
+  }
+}
+
+let soloMatchSelected=null,soloMatchMatched=0,soloMatchPool=[];
+function startSoloMatch(){
+  if(!parseWords())return;
+  showScreen("soloMatch");
+  $("soloMatchScore").textContent="0";
+  soloMatchSelected=null;
+  soloMatchMatched=0;
+  // 個人練習一律取全部 gameWords
+  soloMatchPool=[...gameWords];
+  $("soloMatchTotal").textContent=soloMatchPool.length;
+  $("soloMatchedCount").textContent="0";
+  let dir=$("direction").value==="ch2en"?"ch2en":"en2ch";
+  let leftList=$("soloLeftList"),rightList=$("soloRightList");
+  leftList.innerHTML=""; rightList.innerHTML="";
+  shuffle(soloMatchPool).forEach(w=>{
+    let b=document.createElement("button");
+    b.className="matchItem";
+    b.dataset.en=w.en;
+    b.textContent=dir==="en2ch"?w.en:w.ch;
+    b.onclick=()=>{
+      document.querySelectorAll("#soloLeftList .matchItem").forEach(x=>x.classList.remove("selected"));
+      b.classList.add("selected");
+      soloMatchSelected=w
+    };
+    leftList.appendChild(b)
+  });
+  shuffle(soloMatchPool).forEach(w=>{
+    let b=document.createElement("button");
+    b.className="matchItem";
+    b.dataset.en=w.en;
+    b.textContent=dir==="en2ch"?w.ch:w.en;
+    b.onclick=()=>{
+      if(!soloMatchSelected)return;
+      if(soloMatchSelected.en===w.en){
+        let sc=Number($("soloMatchScore").textContent)||0;
+        $("soloMatchScore").textContent=sc+10;
+        soloMatchMatched++;
+        $("soloMatchedCount").textContent=soloMatchMatched;
+        sound("ok");
+        b.classList.add("done");
+        document.querySelectorAll("#soloLeftList .matchItem").forEach(x=>{if(x.dataset.en===w.en)x.classList.add("done")});
+        soloMatchSelected=null;
+        if(soloMatchMatched>=soloMatchPool.length){
+          setTimeout(()=>{alert("個人配對練習完成！")},500)
+        }
+      }else{
+        sound("bad");
+        soloMatchSelected=null;
+        document.querySelectorAll("#soloLeftList .matchItem").forEach(x=>x.classList.remove("selected"))
+      }
+    };
+    rightList.appendChild(b)
+  })
+}
+
+let soloSpellWords=[],soloSpellIndex=0,soloSpellPicked=[];
+function startSoloSpell(){
+  if(!parseWords())return;
+  showScreen("soloSpell");
+  $("soloSpellScore").textContent="0";
+  soloSpellWords=shuffle(gameWords);
+  soloSpellIndex=0;
+  renderSoloSpellQuestion()
+}
+
+function renderSoloSpellQuestion(){
+  if(!soloSpellWords.length)return;
+  let q=soloSpellWords[soloSpellIndex];
+  $("soloSpellProgress").textContent=(soloSpellIndex+1)+"/"+soloSpellWords.length;
+  $("soloSpellMeaning").textContent=q.ch;
+  soloSpellPicked=[];
+  renderSoloSpellZone()
+}
+
+function renderSoloSpellZone(){
+  let az=$("soloAnswerZone"),lb=$("soloLetterBank");
+  az.innerHTML=""; lb.innerHTML="";
+  let q=soloSpellWords[soloSpellIndex];
+  let word=q.en.toLowerCase();
+  for(let i=0;i<word.length;i++){
+    let d=document.createElement("div");
+    d.className="slot";
+    if(soloSpellPicked[i]){
+      d.textContent=soloSpellPicked[i].char;
+      d.onclick=()=>{
+        let srcIdx=soloSpellPicked[i].srcIdx;
+        soloSpellPicked[i]=null;
+        let btn=$("soloLetterBtn"+srcIdx);
+        if(btn)btn.classList.remove("used");
+        renderSoloSpellZone();
+        checkSoloSpellAnswer()
+      }
+    }
+    az.appendChild(d)
+  }
+  let arr=word.split("").map((c,i)=>({char:c,idx:i}));
+  arr=shuffle(arr);
+  arr.forEach(item=>{
+    let b=document.createElement("button");
+    b.className="letter";
+    b.id="soloLetterBtn"+item.idx;
+    b.textContent=item.char;
+    let isUsed=soloSpellPicked.some(p=>p&&p.srcIdx===item.idx);
+    if(isUsed)b.classList.add("used");
+    b.onclick=()=>{
+      if(b.classList.contains("used"))return;
+      let emptyIdx=soloSpellPicked.findIndex(x=>!x);
+      if(emptyIdx===-1&&soloSpellPicked.length<word.length)emptyIdx=soloSpellPicked.length;
+      if(emptyIdx!==-1&&emptyIdx<word.length){
+        soloSpellPicked[emptyIdx]={char:item.char,srcIdx:item.idx};
+        b.classList.add("used");
+        renderSoloSpellZone();
+        checkSoloSpellAnswer()
+      }
+    };
+    lb.appendChild(b)
+  })
+}
+
+function clearSoloSpell(){
+  soloSpellPicked=[];
+  document.querySelectorAll("#soloLetterBank .letter").forEach(b=>b.classList.remove("used"));
+  renderSoloSpellZone()
+}
+
+function checkSoloSpellAnswer(){
+  let q=soloSpellWords[soloSpellIndex];
+  let target=q.en.toLowerCase();
+  let currentStr="";
+  for(let i=0;i<target.length;i++){
+    if(soloSpellPicked[i])currentStr+=soloSpellPicked[i].char;else currentStr+=" "
+  }
+  if(currentStr===target){
+    sound("ok");
+    let sc=Number($("soloSpellScore").textContent)||0;
+    $("soloSpellScore").textContent=sc+10;
+    document.querySelectorAll("#soloAnswerZone .slot").forEach(s=>s.classList.add("correct"));
+    setTimeout(nextSoloSpell,700)
+  }else if(!currentStr.includes(" ")&&currentStr.length===target.length){
+    sound("bad");
+    document.querySelectorAll("#soloAnswerZone .slot").forEach(s=>s.classList.add("wrong"));
+    setTimeout(()=>{
+      document.querySelectorAll("#soloAnswerZone .slot").forEach(s=>s.classList.remove("wrong"));
+      clearSoloSpell()
+    },800)
+  }
+}
+
+function nextSoloSpell(){
+  if(soloSpellIndex<soloSpellWords.length-1){
+    soloSpellIndex++;
+    renderSoloSpellQuestion()
+  }else{
+    alert("恭喜！個人拼字練習已全數完成！")
+  }
+}
+
+// 拼字填格（Crossword）的核心邏輯與修正
+let xGridSize=13,xCells=[],xCluesAcross=[],xCluesDown=[],xTotalWords=0;
+function startCrossword(){if(!parseWords())return;loadTeams();showScreen("crossword");updateBoards();startTimer("xtimer");buildCrosswordGame()}
+function startSoloCrossword(){if(!parseWords())return;teams=["個人"];scores=[0];turn=0;showScreen("crossword");updateBoards();clearInterval(timerId);$("xtimer").textContent="不限時";buildCrosswordGame()}
+
+function buildCrosswordGame(){
+  let pool=shuffle(gameWords).slice(0,10);
+  pool.sort((a,b)=>b.en.length-a.en.length);
+  let grid=Array(xGridSize).fill(null).map(()=>Array(xGridSize).fill(null));
+  let placed=[];
+  function canPlace(word,r,c,dir){
+    if(dir==="H"){
+      if(c+word.length>xGridSize)return false;
+      if(c>0&&grid[r][c-1]!==null)return false;
+      if(c+word.length<xGridSize&&grid[r][c+word.length]!==null)return false;
+      for(let i=0;i<word.length;i++){
+        let cc=c+i;
+        if(grid[r][cc]!==null&&grid[r][cc].char!==word[i])return false;
+        if(grid[r][cc]===null){
+          if(r>0&&grid[r-1][cc]!==null)return false;
+          if(r<xGridSize-1&&grid[r+1][cc]!==null)return false;
+        }
+      }
+    }else{
+      if(r+word.length>xGridSize)return false;
+      if(r>0&&grid[r-1][c]!==null)return false;
+      if(r+word.length<xGridSize&&grid[r+word.length][c]!==null)return false;
+      for(let i=0;i<word.length;i++){
+        let rr=r+i;
+        if(grid[rr][c]!==null&&grid[rr][c].char!==word[i])return false;
+        if(grid[rr][c]===null){
+          if(c>0&&grid[rr][c-1]!==null)return false;
+          if(c<xGridSize-1&&grid[rr][c+1]!==null)return false;
+        }
+      }
+    }
+    return true;
+  }
+  
+  function place(word,r,c,dir,info){
+    if(dir==="H"){
+      for(let i=0;i<word.length;i++){
+        let cc=c+i;
+        if(!grid[r][cc])grid[r][cc]={char:word[i],h:true,v:false,num:null,id:info.no};
+        else grid[r][cc].h=true;
+      }
+    }else{
+      for(let i=0;i<word.length;i++){
+        let rr=r+i;
+        if(!grid[rr][c])grid[rr][c]={char:word[i],h:false,v:true,num:null,id:info.no};
+        else grid[rr][c].v=true;
+      }
+    }
+    placed.push({word:word,r:r,c:c,dir:dir,info:info})
+  }
+
+  // 放置第一個單字
+  let first=pool[0],w1=first.en.toLowerCase();
+  let r1=Math.floor(xGridSize/2),c1=Math.max(0,Math.floor((xGridSize-w1.length)/2));
+  place(w1,r1,c1,"H",first);
+
+  for(let k=1;k<pool.length;k++){
+    let info=pool[k],word=info.en.toLowerCase(),done=false;
+    for(let p of placed){
+      for(let i=0;i<p.word.length;i++){
+        for(let j=0;j<word.length;j++){
+          if(p.word[i]===word[j]){
+            let r=p.dir==="H"?p.r:p.r+i;
+            let c=p.dir==="H"?p.c+i:p.c;
+            let targetDir=p.dir==="H"?"V":"H";
+            let startR=targetDir==="V"?r-j:r;
+            let startC=targetDir==="V"?c:c-j;
+            if(startR>=0&&startR<xGridSize&&startC>=0&&startC<xGridSize){
+              if(canPlace(word,startR,startC,targetDir)){
+                place(word,startR,startC,targetDir,info);
+                done=true; break;
+              }
+            }
+          }
+        }
+        if(done)break;
+      }
+      if(done)break;
+    }
+  }
+
+  let numCounter=1;
+  placed.forEach(p=>{
+    let cell=grid[p.r][p.c];
+    if(cell&&!cell.num){cell.num=numCounter;numCounter++}
+  });
+
+  xCluesAcross=[];xCluesDown=[];
+  placed.forEach(p=>{
+    let cell=grid[p.r][p.c];
+    let num=cell?cell.num:1;
+    let clue={num:num,ch:p.info.ch,en:p.word,id:p.info.no,done:false};
+    if(p.dir==="H")xCluesAcross.push(clue);else xCluesDown.push(clue)
+  });
+
+  xTotalWords=placed.length;
+  $("xdone").textContent="0";
+  $("xtotal").textContent=xTotalWords;
+  renderCrossBoard(grid);
+  renderCrossClues();
+  renderCrossKeypad()
+}
+
+function renderCrossBoard(grid){
+  let container=$("crossGrid");
+  container.innerHTML="";
+  container.style.gridTemplateColumns=`repeat(${xGridSize},1fr)`;
+  xCells=[];
+  for(let r=0;r<xGridSize;r++){
+    for(let c=0;c<xGridSize;c++){
+      let cellData=grid[r][c];
+      let d=document.createElement("div");
+      if(!cellData){
+        d.className="cell block"
+      }else{
+        d.className="cell";
+        if(cellData.num){
+          let span=document.createElement("span");
+          span.className="num";
+          span.textContent=cellData.num;
+          d.appendChild(span)
+        }
+        let inp=document.createElement("input");
+        inp.maxLength=1;
+        inp.dataset.r=r; inp.dataset.c=c;
+        inp.dataset.ans=cellData.char;
+        inp.id=`cell_${r}_${c}`;
+        inp.onfocus=()=>{
+          document.querySelectorAll(".cell").forEach(x=>x.classList.remove("active"));
+          d.classList.add("active")
+        };
+        d.appendChild(inp);
+        xCells.push(inp)
+      }
+      container.appendChild(d)
+    }
+  }
+}
+
+function renderCrossClues(){
+  let ha=$("acrossClues"),hd=$("downClues");
+  ha.innerHTML=""; hd.innerHTML="";
+  xCluesAcross.forEach(c=>{
+    let d=document.createElement("div");
+    d.className="clueItem"; d.id=`clue_H_${c.id}`;
+    d.textContent=`(${c.num}) ${c.ch} (${c.en.length}字)`;
+    ha.appendChild(d)
+  });
+  xCluesDown.forEach(c=>{
+    let d=document.createElement("div");
+    d.className="clueItem"; d.id=`clue_V_${c.id}`;
+    d.textContent=`(${c.num}) ${c.ch} (${c.en.length}字)`;
+    hd.appendChild(d)
+  })
+}
+
+function renderCrossKeypad(){
+  let kp=$("keypad"); kp.innerHTML="";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(char=>{
+    let b=document.createElement("button");
+    b.className="gray"; b.textContent=char; b.style.padding="6px";
+    b.onclick=()=>{
+      let activeInput=document.activeElement;
+      if(activeInput&&activeInput.tagName==="INPUT"&&activeInput.dataset.ans){
+        activeInput.value=char;
+        let r=Number(activeInput.dataset.r),c=Number(activeInput.dataset.c);
+        let nextInp=document.getElementById(`cell_${r}_${c+1}`)||document.getElementById(`cell_${r+1}_${c}`);
+        if(nextInp)nextInp.focus()
+      }
+    };
+    kp.appendChild(b)
+  });
+  let del=document.createElement("button");
+  del.className="danger"; del.textContent="⌫"; del.onclick=()=>{
+    let activeInput=document.activeElement;
+    if(activeInput&&activeInput.tagName==="INPUT"&&activeInput.dataset.ans){
+      activeInput.value=""
+    }
+  };
+  kp.appendChild(del)
+}
+
+function checkCrossword(){
+  let correctCount=0;
+  xCells.forEach(inp=>{
+    if(inp.value.toLowerCase()===inp.dataset.ans.toLowerCase()){
+      inp.parentElement.classList.add("correct");
+      inp.disabled=true
+    }else{
+      if(inp.value!="")inp.parentElement.classList.add("wrong")
+    }
+  });
+  setTimeout(()=>{document.querySelectorAll(".cell").forEach(c=>c.classList.remove("wrong"))},1500);
+  
+  let doneWords=0;
+  xCluesAcross.forEach(c=>{
+    if(checkWordFinished(c.en,"H")) { c.done=true; document.getElementById(`clue_H_${c.id}`)?.classList.add("done"); doneWords++ }
+  });
+  xCluesDown.forEach(c=>{
+    if(checkWordFinished(c.en,"V")) { c.done=true; document.getElementById(`clue_V_${c.id}`)?.classList.add("done"); doneWords++ }
+  });
+
+  $("xdone").textContent=doneWords;
+  if(doneWords>=xTotalWords){
+    sound("ok");
+    scores[turn]+=50;
+    updateBoards();
+    alert("太厲害了！全部單字填格都正確！");
+    endGame()
+  }else{
+    sound("bad")
+  }
+}
+
+function checkWordFinished(word,dir){
+  let inputs=Array.from(document.querySelectorAll(`.crossGrid input[data-ans]`));
+  let matchCount=0;
+  inputs.forEach(inp=>{
+    if(word.includes(inp.dataset.ans.toLowerCase()) && inp.value.toLowerCase()===inp.dataset.ans.toLowerCase()){
+      matchCount++
+    }
+  });
+  return matchCount >= word.length;
+}
+
+function revealCrossword(){
+  if(confirm("確定要偷看答案嗎？這將不會得到分數喔！")){
+    xCells.forEach(inp=>{
+      inp.value=inp.dataset.ans.toUpperCase();
+      inp.parentElement.classList.add("correct");
+      inp.disabled=true
+    });
+    $("xdone").textContent=xTotalWords;
+    document.querySelectorAll(".clueItem").forEach(item=>item.classList.add("done"))
+  }
+}
+
+let grammarItems=[],grammarIndex=0;
+function skipGrammar(){switchTurn();nextGrammar()}
+</script>
+</body>
+</html>
